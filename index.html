@@ -758,7 +758,7 @@ const beats = B.map(([yt, t, bs, from], i) => {
   const m = t.match(/"([^"]+)"/); const name = m ? m[1] : t;
   const style = t.replace(/"[^"]+"/, "").replace(/\s+/g, " ").trim();
   const tags = FILTERS.slice(1).filter(f => style.toLowerCase().includes(f.toLowerCase())).slice(0, 2);
-  return {i, yt, name, style, tags, from, url: bs ? "https://www.beatstars.com/" + bs : S.beatstars,
+  const sub0 = style.replace(/\btype\s*beat\b/ig, "").replace(/\s+x\s+/ig, ", ").replace(/\s+/g, " ").replace(/^[\s,]+|[\s,]+$/g, "").trim(); const SUBFIX = {"Kyle Richh, Tata, Jenn Carter Jersey Club":"Kyle Richh, Tata, Jenn Carter, Jersey Club","Kyle Richh, Jenn Carter Sample":"Kyle Richh, Jenn Carter, Sample","Cash Cobain, R2R Moe Sexy Drill":"Cash Cobain, R2R Moe, Sexy Drill"}; const sub = SUBFIX[sub0] || sub0;  return {i, yt, name, style, sub, tags, from, url: bs ? "https://www.beatstars.com/" + bs : S.beatstars,
           hay: (name + " " + style).toLowerCase(),
           img: yt ? `https://i.ytimg.com/vi/${yt}/mqdefault.jpg` : ""};
 });
