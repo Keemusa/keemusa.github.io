@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kee Musa Creative | Beats &amp; Studio, Manchester</title>
+<meta name="description" content="Kee Musa Creative, Manchester. Rap, Afro, R&B and house beats. Instant download licences, mixing and mastering, recording sessions and custom beats.">
+<meta property="og:title" content="Kee Musa Creative | Beats &amp; Studio">
+<meta property="og:description" content="Search the beat name, preview it, and license it instantly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0b; --bg2:#111113; --card:#18181b; --card2:#202024; --line:#27272b;
+  --text:#fafafa; --muted:#a1a1aa; --dim:#71717a;
+  --blue:#2b5cff; --blue2:#4a74ff; --red:#ff3b30;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:0;font-weight:600;font-size:14px;border:0;white-space:nowrap;transition:background .15s,transform .15s}
+.btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--blue2)}
+.btn-dark{background:var(--card2);color:var(--text);border:1px solid var(--line)}.btn-dark:hover{background:#2a2a2f}
+.eyebrow{color:var(--blue2);font-weight:700;font-size:13px;margin-bottom:10px}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.025em;line-height:1.1}
+.lead{color:var(--muted);margin-top:10px;max-width:560px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+
+<!-- Kee Musa look: sharp, digital, studio colours -->
+<style>
+:root{
+  --bg:#07070a; --bg2:#0c0b12; --card:#111019; --card2:#191726; --line:#272436;
+  --text:#f4f2ff; --muted:#a9a6bd; --dim:#6f6b86;
+  --blue:#ff5a1f;   /* primary: booth-glow orange */
+  --blue2:#ff7a45;
+  --violet:#7c5cff; /* studio-light violet */
+  --red:#ff5a1f;
+  --display:"Chakra Petch",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+body{font-family:"Space Grotesk",system-ui,sans-serif}
+h1,h2,h3,.title,.brand,.amt,.pr,.from,.stats b,.player .title{font-family:var(--display)}
+h2{text-transform:uppercase;letter-spacing:.01em;font-weight:700}
+.hero h1{font-family:var(--display);text-transform:uppercase;letter-spacing:-.01em;font-weight:700;line-height:.95}
+.eyebrow{font-family:var(--mono);text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:600;color:var(--blue2)}
+.eyebrow::before{content:"// ";color:var(--violet)}
+.tag,.chip,.num,.sub,.files,.lnote,.thead,.stats,.opt small,.fine,.tl,.pr small,.from small,.hint,figcaption,footer{font-family:var(--mono)}
+.tag,.chip,.thead,figcaption{text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.sub,.tl{font-size:12px}
+.btn{font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;font-size:12px;font-weight:600;border-radius:0}
+.btn-blue{background:var(--blue);color:#0a0708;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.btn-blue:hover{background:var(--blue2)}
+.btn-dark{background:transparent;border:1px solid var(--line);color:var(--text)}
+.btn-dark:hover{border-color:var(--violet);background:rgba(124,92,255,.08)}
+.mark{background:transparent;border:1.5px solid var(--blue);color:var(--blue);font-family:var(--mono);font-size:11px}
+.brand{text-transform:uppercase;letter-spacing:.06em;font-size:15px}
+.links{font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;font-size:11px}
+header{background:rgba(7,7,10,.82)}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#0a0708}
+.chip:hover{border-color:var(--violet);color:var(--text)}
+.search{border-color:var(--line);background:rgba(10,9,16,.8)}
+.search input{font-family:var(--mono);font-size:14px}
+/* hero: scanlines + grain feel */
+.hero .shade::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+.hero .sound{font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;font-size:10px}
+/* rows & cards: hard edges, thin frames, corner ticks */
+.row{border-bottom:1px solid var(--line)}
+.row:hover,.row.playing{background:linear-gradient(90deg,rgba(255,90,31,.08),transparent 60%)}
+.row.playing .title{color:var(--blue2)}
+.lcard,.scard{background:var(--card);border:1px solid var(--line);position:relative}
+.lcard.pop{border-color:var(--blue);box-shadow:none}
+.lcard .badge{background:var(--blue);color:#0a0708;font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:10px}
+.lcard::before,.lcard::after,.shots figure::before,.about .ph::before{content:"";position:absolute;width:12px;height:12px;border:2px solid var(--violet);z-index:2;pointer-events:none}
+.lcard::before,.shots figure::before,.about .ph::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.lcard::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.lcard li::before{background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23ff7a45' stroke-width='4'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center no-repeat;border:1px solid var(--line)}
+.lcard .amt{font-family:var(--display)}
+.shots figure,.about .ph,.svc-head .pic,.sbody .ph{position:relative;border:1px solid var(--line)}
+.shots img,.about .ph img,.svc-head .pic img,.sbody .ph img{filter:contrast(1.08) saturate(1.05)}
+.sitem .ico{background:transparent;border:1px solid var(--line)}
+.sitem .ico svg,.scard .ico svg{stroke:var(--blue2)}
+.sitem>summary:hover{background:linear-gradient(90deg,rgba(124,92,255,.08),transparent 70%)}
+.sitem .chev,.drop>summary .chev{border-color:var(--line)}
+.sbody li::before{content:">";color:var(--blue2);font-family:var(--mono)}
+.faq summary{font-family:var(--display);font-size:17px}
+.faq summary::after{font-family:var(--mono);color:var(--blue2)}
+.player{background:rgba(12,11,18,.96);border-color:var(--line)}
+.sheet{border-color:var(--line)}
+.opt{background:var(--bg2)}
+.opt .p{font-family:var(--display)}
+.social a{font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+::selection{background:var(--blue);color:#0a0708}
+</style>
+
+<style>
+.slides{display:grid}
+.slide{grid-area:1/1;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s;pointer-events:none;visibility:hidden}
+.slide.on{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+.hero .h1{font-family:var(--display);text-transform:uppercase;font-size:clamp(40px,6.4vw,76px);font-weight:700;letter-spacing:-.01em;line-height:.95}
+.hero .h1 em{font-style:normal;color:rgba(255,255,255,.62)}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.dots{display:flex;gap:18px;margin-top:34px;max-width:540px}
+.dot{flex:1;background:none;border:0;padding:8px 0 0;text-align:left;color:var(--dim);cursor:pointer}
+.dot .lbl{display:block;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px}
+.dot.on .lbl,.dot:hover .lbl{color:var(--text)}
+.dot .bar{display:block;height:2px;background:rgba(255,255,255,.15);position:relative;overflow:hidden}
+.dot .bar i{position:absolute;inset:0;width:0;background:var(--blue)}
+.dot.done .bar i{width:100%}
+.dot.on .bar i{animation:fill var(--dur,7s) linear forwards}
+.slider.paused .dot.on .bar i{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}.dot.on .bar i{animation:none;width:100%}}
+</style>
+
+<style>
+.pk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 22px;max-width:980px}
+.pkc{border:1px solid var(--line);background:var(--bg2);padding:16px 16px 12px;position:relative}
+.pkc.pop{border-color:var(--blue)}
+.pkt{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.pkp{font-family:var(--display);font-size:28px;font-weight:700;margin:6px 0 10px}
+.pkc ul{margin:0;gap:6px;font-size:13px}
+@media(max-width:900px){.pk{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.pk{grid-template-columns:1fr}}
+</style>
+
+<style>
+.bundle{margin-top:34px;border:1px solid var(--blue);background:linear-gradient(110deg,rgba(255,90,31,.10),rgba(124,92,255,.08) 60%,transparent),var(--bg2);padding:28px;display:grid;grid-template-columns:minmax(0,1.2fr) auto auto;gap:28px;align-items:center;position:relative}
+.bundle h3{font-family:var(--display);font-size:24px;text-transform:uppercase;margin-top:2px}
+.bundle .bl p{color:var(--muted);font-size:14px;margin-top:8px;max-width:460px}
+.bt{display:flex;gap:10px}
+.tier{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:10px;align-items:center;border:1px solid var(--line);padding:12px 16px;background:var(--bg)}
+.tier .n{grid-row:1/3;font-family:var(--display);font-size:40px;font-weight:700;line-height:1;color:var(--text)}
+.tier .w{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);line-height:1.3}
+.tier .off{font-family:var(--display);font-size:22px;font-weight:700;color:var(--blue2);line-height:1}
+.tier .off small{font-family:var(--mono);font-size:10px;margin-left:3px;color:var(--muted);text-transform:uppercase}
+.tier.hot{border-color:var(--blue)}
+.bfine{grid-column:1/-1;color:var(--dim);font-family:var(--mono);font-size:11px;margin-top:-8px}
+@media(max-width:960px){.bundle{grid-template-columns:1fr;gap:18px}.bfine{margin-top:0}}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<style>
+header{position:sticky;top:0;z-index:40;background:rgba(10,10,11,.85);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}
+.mark{width:30px;height:30px;border-radius:0;background:var(--red);display:grid;place-items:center;font-size:13px;font-weight:900;color:#fff}
+.links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+.links a:hover{color:var(--text)}
+@media(max-width:760px){.links{display:none}.brand{font-size:12px;letter-spacing:.04em}.nav .btn{padding:0 12px}}
+</style>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><div class="mark">KM</div><span>KEE MUSA <span class="full">CREATIVE</span></span></a>
+    <nav class="links"><a href="#beats">Beats</a><a href="#services">Services</a><a href="#book">Book</a><a href="#contact">Contact</a><a href="#faq">FAQ</a></nav>
+    <a class="btn btn-blue" id="bookNow" href="#services">Book now</a>
+  </div>
+</header>
+
+<!-- Hero -->
+<style>
+.hero{position:relative;min-height:min(88vh,860px);display:flex;align-items:flex-end;padding:120px 0 64px;overflow:hidden;background:#000 center/cover}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero .shade{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(10,10,11,.88) 0%,rgba(10,10,11,.55) 45%,rgba(10,10,11,.15) 100%),
+             linear-gradient(0deg,var(--bg) 0%,rgba(10,10,11,0) 35%),
+             linear-gradient(180deg,rgba(10,10,11,.6) 0%,rgba(10,10,11,0) 25%)}
+.hero .wrap{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero .sound{position:absolute;right:24px;bottom:24px;z-index:3;height:36px;padding:0 12px;border-radius:0;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.35);color:#fff;font-size:12px;font-weight:600;backdrop-filter:blur(8px)}
+@media(max-width:760px){.hero{min-height:92vh;padding-top:100px}.hero .shade{background:linear-gradient(0deg,var(--bg) 0%,rgba(10,10,11,.75) 45%,rgba(10,10,11,.25) 100%)}}
+.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:900;letter-spacing:-.045em;line-height:.98}
+.hero h1 em{font-style:normal;color:rgba(255,255,255,.62)}
+.hero p{color:var(--muted);font-size:17px;margin:20px 0 28px;max-width:500px}
+.search{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:0;padding:6px 6px 6px 18px;max-width:540px;transition:border-color .15s}
+.search:focus-within{border-color:var(--blue)}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:16px;height:44px}
+.search input::placeholder{color:var(--dim)}
+.stats{display:flex;gap:32px;margin-top:30px;color:var(--muted);font-size:13px}
+.stats b{display:block;color:var(--text);font-size:22px;font-weight:800;letter-spacing:-.02em}
+.mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;transform:rotate(-4deg)}
+.mosaic div{aspect-ratio:1;border-radius:0;background:#222 center/cover;box-shadow:0 20px 40px rgba(0,0,0,.45)}
+.mosaic div:nth-child(3n+2){transform:translateY(22px)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.mosaic{display:none}.hero{padding-top:56px}}
+</style>
+<section class="hero" id="top" style="background-image:url(hero-poster.jpg)">
+  <video class="bg" id="heroVid" muted loop playsinline preload="metadata" poster="hero-poster.jpg" aria-hidden="true"></video>
+  <div class="shade"></div>
+  <button class="sound" id="heroPause" aria-label="Pause background video">❚❚ Pause</button>
+  <div class="wrap">
+    <div class="slider" id="slider" aria-roledescription="carousel" aria-label="What we do">
+      <div class="slides">
+        <div class="slide on" role="group" aria-roledescription="slide" aria-label="1 of 3: Beats">
+          <h1>Beats that move<br><em>the room.</em></h1>
+          <p>Rap, Afro, R&amp;B and house. Preview any beat, pick a licence, and get your files instantly.</p>
+          <label class="search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="q" type="search" placeholder="Search a beat name, e.g. Valentine" autocomplete="off" aria-label="Search beats">
+            <a class="btn btn-blue" href="#beats">Search</a>
+          </label>
+        </div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 3: Studio" aria-hidden="true">
+          <h2 class="h1">Recording, mixing<br><em>&amp; mastering.</em></h2>
+          <p>Recording sessions, mixing and mastering in a treated studio. Book a session, or send your vocals over for a mix and master ready for streaming.</p>
+          <div class="ctas"><a class="btn btn-blue" href="#services" tabindex="-1">Book a session</a><a class="btn btn-dark" href="#services" tabindex="-1">Mix &amp; master</a></div>
+        </div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3: Content" aria-hidden="true">
+          <h2 class="h1">Short-form<br><em>content.</em></h2>
+          <p>Short-form videos for artists, filmed and edited. Performance clips, studio sessions and song snippets for Instagram, TikTok and YouTube Shorts.</p>
+          <div class="ctas"><a class="btn btn-blue" href="#services" tabindex="-1">Book content</a><a class="btn btn-dark" id="heroIg" href="#" target="_blank" rel="noopener" tabindex="-1">See the work</a></div>
+        </div>
+      </div>
+      <div class="dots" role="tablist" aria-label="Choose a slide">
+        <button class="dot on" role="tab" aria-selected="true" data-go="0"><span class="lbl">01 Beats</span><span class="bar"><i></i></span></button>
+        <button class="dot" role="tab" aria-selected="false" data-go="1"><span class="lbl">02 Studio</span><span class="bar"><i></i></span></button>
+        <button class="dot" role="tab" aria-selected="false" data-go="2"><span class="lbl">03 Content</span><span class="bar"><i></i></span></button>
+      </div>
+    </div>
+    <div></div>
+  </div>
+</section>
+
+<!-- Beats -->
+<style>
+.beats{padding:40px 0 72px}
+.bar{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{height:36px;padding:0 14px;border-radius:0;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:13px;font-weight:500}
+.chip:hover{color:var(--text)}
+.chip.on{background:var(--text);color:#0a0a0b;border-color:var(--text)}
+.thead,.row{display:grid;grid-template-columns:44px 56px minmax(0,1fr) 110px 150px;gap:16px;align-items:center}
+.thead{color:var(--dim);font-size:12px;font-weight:600;padding:0 14px 10px;border-bottom:1px solid var(--line)}
+.row{padding:10px 14px;border-radius:0;border-bottom:1px solid transparent;transition:background .12s}
+.row:hover,.row.playing{background:var(--card)}
+.num{color:var(--dim);font-size:13px;text-align:center;font-variant-numeric:tabular-nums}
+.art{width:56px;height:56px;border-radius:0;background:#1f1f23 center/cover;position:relative;border:0}
+.art::after{content:"";position:absolute;inset:0;border-radius:0;background:rgba(0,0,0,.45) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center no-repeat;opacity:0;transition:opacity .12s}
+.row:hover .art::after,.row.playing .art::after{opacity:1}
+.row.playing .art::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M6 5h4v14H6zM14 5h4v14h-4z'/%3E%3C/svg%3E")}
+.art.noart{background:linear-gradient(135deg,#1e2a5a,#3a1418)}
+.title{font-weight:700;font-size:15px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row.playing .title{color:var(--blue2)}
+.sub{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:600;color:var(--muted);background:var(--card2);padding:3px 8px;border-radius:0;white-space:nowrap}
+.price{display:flex;justify-content:flex-end}
+.price .btn{height:38px;min-width:118px;font-variant-numeric:tabular-nums}
+.empty{padding:48px 0;text-align:center;color:var(--muted)}
+.more{display:flex;justify-content:center;margin-top:22px}
+@media(max-width:760px){
+  .thead{display:none}
+  .row{grid-template-columns:52px minmax(0,1fr) auto;gap:12px;padding:10px 6px}
+  .num,.tags{display:none}.art{width:52px;height:52px}
+  .price .btn{min-width:0;padding:0 14px}
+}
+</style>
+<style>
+.drop>summary{list-style:none;cursor:pointer;display:flex;align-items:end;justify-content:space-between;gap:16px;padding-bottom:6px}
+.drop>summary::-webkit-details-marker{display:none}
+.drop>summary .chev{flex:none;width:44px;height:44px;border-radius:0;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);transition:transform .2s,background .15s}
+.drop>summary:hover .chev{background:var(--card);color:var(--text)}
+.drop[open]>summary .chev{transform:rotate(180deg)}
+.drop>summary:focus-visible{outline:2px solid var(--blue);outline-offset:6px;border-radius:0}
+.drop .hint{color:var(--dim);font-size:13px;font-weight:500;margin-left:10px;letter-spacing:0}
+</style>
+<section class="beats" id="beats">
+  <div class="wrap">
+    <details class="drop" id="beatsDrop" open>
+      <summary>
+        <div><div class="eyebrow">Catalogue</div><h2>Beats</h2></div>
+        <span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></span>
+      </summary>
+      <div class="chips" id="chips" style="margin:18px 0 22px"></div>
+      <div class="thead"><div class="num">#</div><div></div><div>Title</div><div>Style</div><div style="text-align:right">Licence from</div></div>
+      <div id="list"></div>
+      <div class="more"><button class="btn btn-dark" id="moreBtn">Show all beats</button></div>
+    </details>
+  </div>
+</section>
+
+<!-- Inside the studio (photo strip) -->
+<style>
+.strip{padding:8px 0 72px}
+.strip .row2{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}
+.shots{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:12px}
+.shots figure{margin:0;border-radius:0;overflow:hidden;position:relative;height:380px;background:#111}
+.shots figure:first-child{grid-row:span 1}
+.shots img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.shots figure:hover img{transform:scale(1.04)}
+.shots figcaption{position:absolute;left:12px;bottom:12px;font-size:12px;font-weight:600;color:#fff;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);padding:5px 10px;border-radius:0}
+@media(max-width:860px){.shots figure{height:420px}.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px}.shots figure{flex:0 0 72%;scroll-snap-align:start}}
+</style>
+<!-- INSIDE THE STUDIO: hidden until new studio photos are shot (booth, desk, equipment). Remove "hidden" to show it. -->
+<section class="strip" aria-label="Inside the studio" hidden>
+  <div class="wrap">
+    <div class="row2"><div><div class="eyebrow">The room</div><h2>Inside the studio</h2></div></div>
+    <div class="shots">
+      <figure><img src="img/booth-session.jpg" alt="Control room desk with an artist recording in the orange-lit booth" loading="lazy"><figcaption>Control room</figcaption></figure>
+      <figure><img src="img/producer-bw-2.jpg" alt="Producing in FL Studio at the main desk, booth window behind" loading="lazy"><figcaption>The desk</figcaption></figure>
+      <figure><img src="img/booth-session-2.jpg" alt="Artist recording in the orange-lit vocal booth, seen through the glass" loading="lazy"><figcaption>Vocal booth</figcaption></figure>
+      <figure><img src="img/producer-bw-3.jpg" alt="At the desk with the slatted acoustic wall and booth window" loading="lazy"><figcaption>In session</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Licences -->
+<style>
+.licences{padding:80px 0;background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.lgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px}
+.lcard{background:var(--card);border:1px solid var(--line);border-radius:0;padding:24px;display:flex;flex-direction:column}
+.lcard.pop{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
+.lcard .badge{align-self:flex-start;font-size:11px;font-weight:700;color:#fff;background:var(--blue);padding:3px 9px;border-radius:0;margin-bottom:12px}
+.lcard h3{font-size:16px;font-weight:700}
+.lcard .files{color:var(--dim);font-size:12px;font-weight:600;margin-top:2px}
+.lcard .amt{font-size:34px;font-weight:900;letter-spacing:-.03em;margin:14px 0 4px}
+.lcard .amt small{font-size:14px;color:var(--muted);font-weight:500;letter-spacing:0}
+.lcard ul{list-style:none;margin-top:14px;display:grid;gap:9px;font-size:13px;color:var(--muted)}
+.lcard li{display:flex;gap:9px;align-items:flex-start}
+.lcard li::before{content:"";flex:none;width:16px;height:16px;margin-top:1px;border-radius:0;background:rgba(43,92,255,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%234a74ff' stroke-width='4'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center no-repeat}
+.lnote{color:var(--dim);font-size:13px;margin-top:18px}
+@media(max-width:960px){.lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.lgrid{grid-template-columns:1fr}}
+</style>
+<section class="licences" id="licences">
+  <div class="wrap">
+    <div class="eyebrow">Pricing</div>
+    <h2>Licences</h2>
+    <p class="lead">Every lease is delivered instantly after checkout. Producer credit is required on every release.</p>
+    <div class="lgrid" id="lgrid"></div>
+    
+  </div>
+</section>
+
+<!-- Services -->
+<style>
+.services{padding:80px 0}
+.svc-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-bottom:34px}
+.svc-head .pic{border-radius:0;overflow:hidden;aspect-ratio:16/10;background:#111}
+.svc-head .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.slist{border-top:1px solid var(--line)}
+.sitem{border-bottom:1px solid var(--line)}
+.sitem>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:52px minmax(0,1fr) auto 44px;gap:16px;align-items:center;padding:18px 4px}
+.sitem>summary::-webkit-details-marker{display:none}
+.sitem>summary:hover{background:rgba(255,255,255,.02)}
+.sitem .ico{width:52px;height:52px;border-radius:0;background:var(--card2);display:grid;place-items:center}
+.sitem h3{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.sitem .tl{color:var(--muted);font-size:14px}
+.sitem .pr{font-weight:800;font-size:20px;letter-spacing:-.02em;white-space:nowrap;text-align:right}
+.sitem .pr small{display:block;color:var(--dim);font-size:12px;font-weight:600;letter-spacing:0}
+.sitem .chev{width:40px;height:40px;border-radius:0;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);transition:transform .2s}
+.sitem[open] .chev{transform:rotate(180deg)}
+.sbody{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding:4px 4px 28px 72px}
+.sbody p{color:var(--muted);margin-bottom:14px;max-width:560px}
+.sbody ul{list-style:none;display:grid;gap:8px;margin-bottom:20px;font-size:14px;color:var(--muted)}
+.sbody li::before{content:"✓";color:var(--blue2);font-weight:800;margin-right:10px}
+.sbody .ph{border-radius:0;overflow:hidden;aspect-ratio:4/3;background:#111}
+.sbody .ph img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:860px){
+  .svc-head{grid-template-columns:1fr;gap:22px}
+  .sitem>summary{grid-template-columns:44px minmax(0,1fr) auto;gap:12px}
+  .sitem .ico{width:44px;height:44px}.sitem .chev{display:none}
+  .sbody{grid-template-columns:1fr;padding:0 4px 24px}
+  .sbody .ph{order:-1}
+}
+</style>
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="svc-head">
+      <div>
+        <div class="eyebrow">Studio</div>
+        <h2>Studio services</h2>
+        <p class="lead">Record, mix and master in Manchester with the producer behind the beat. Tap a service to see what's included.</p>
+      </div>
+      <div class="pic"><img src="img/booth-session.jpg" alt="The desk with an artist recording in the booth through the window" loading="lazy"></div>
+    </div>
+
+    <div class="slist">
+      <details class="sitem">
+        <summary>
+          <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4a74ff" stroke-width="2"><path d="M4 12h2l2-6 4 12 3-9 2 3h3"/></svg></span>
+          <span><h3>Mix &amp; master</h3><span class="tl">Streaming-ready, delivered within 3 days</span></span>
+          <span class="pr">£100<small>2-track · stems £120</small></span>
+          <span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></span>
+        </summary>
+        <div class="sbody">
+          <div>
+            <p>Send your vocals and beat and get back a clean, loud, balanced track that's ready for Spotify, Apple Music and YouTube.</p>
+            <ul><li>Vocal tuning, cleaning and effects</li><li>2-Track Mix &amp; Master (£100) or Stems Mix &amp; Master (£120)</li><li>2 revisions included</li><li>Master for streaming</li><li>Delivered to your email within 3 days of payment</li></ul>
+            <a class="btn btn-blue" id="svcMix" href="#" target="_blank" rel="noopener">Book a mix &amp; master</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="sitem">
+        <summary>
+          <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4a74ff" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+          <span><h3>Recording session</h3><span class="tl">Engineered sessions in Manchester</span></span>
+          <span class="pr">From £80<small>2-hour minimum</small></span>
+          <span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></span>
+        </summary>
+        <div class="sbody">
+          <div>
+            <p>Record in a treated vocal booth with an engineer on the desk. Bring your beat or pick one from the store.</p>
+            <div class="pk" style="grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px">
+              <div class="pkc"><div class="pkt">2-hour session</div><div class="pkp">£80</div><ul><li>Engineer for the whole session</li><li>Treated vocal booth</li><li>Demo mix &amp; master included</li></ul></div>
+              <div class="pkc pop"><div class="pkt">3-hour session</div><div class="pkp">£100</div><ul><li>Engineer for the whole session</li><li>Treated vocal booth</li><li>Demo mix &amp; master included</li><li>Best value</li></ul></div>
+            </div>
+            <ul><li>Sessions are booked for a minimum of 2 hours</li><li>Add a mix &amp; master after the session</li></ul>
+            <a class="btn btn-blue" id="svcSession" href="#" target="_blank" rel="noopener">Book a session</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="sitem">
+        <summary>
+          <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4a74ff" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+          <span><h3>Custom beat</h3><span class="tl">Built around your sound, exclusive rights</span></span>
+          <span class="pr">£200<small>or £120 studio session</small></span>
+          <span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></span>
+        </summary>
+        <div class="sbody">
+          <div>
+            <p>Send your references and the vibe you're going for, and get a beat built from scratch that's yours alone.</p>
+            <ul><li>Made remotely to your brief and references: £200</li><li>Or build it together in a 3-hour studio session: £120</li><li>Exclusive rights</li><li>Stems included</li><li>2 revisions included</li></ul>
+            <a class="btn btn-blue" id="svcCustom" href="#" target="_blank" rel="noopener">Start a custom beat</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="sitem">
+        <summary>
+          <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4a74ff" stroke-width="2"><rect x="6" y="2" width="12" height="20"/><path d="m10 9 5 3-5 3z"/></svg></span>
+          <span><h3>Short-form content</h3><span class="tl">Filmed, edited &amp; colour graded</span></span>
+          <span class="pr">From £25<small>4 packages</small></span>
+          <span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></span>
+        </summary>
+        <div class="sbody">
+          <div>
+            <p>Short-form videos for Instagram Reels, TikTok and YouTube Shorts. Every video is filmed, edited and colour graded.</p>
+            <div class="pk">
+              <div class="pkc"><div class="pkt">1 reel</div><div class="pkp">£25</div><ul><li>1 × 30-second reel</li><li>1–2 scenes</li><li>Colour graded</li><li>30-minute shoot</li><li>Ready in 2 days</li></ul></div>
+              <div class="pkc"><div class="pkt">3 reels</div><div class="pkp">£60</div><ul><li>3 × 30-second reels</li><li>Colour graded</li><li>1.5-hour shoot</li><li>Ready in 5 days</li></ul></div>
+              <div class="pkc pop"><div class="pkt">5 reels</div><div class="pkp">£90</div><ul><li>5 × 30-second reels</li><li>Colour graded</li><li>3-hour shoot</li><li>Ready in 1 week</li><li>Best value</li></ul></div>
+              <div class="pkc"><div class="pkt">1-minute video</div><div class="pkp">£100</div><ul><li>1 × 1-minute video</li><li>3 scenes</li><li>Colour graded</li><li>1-hour shoot</li><li>Ready in 5 days</li></ul></div>
+            </div>
+            <a class="btn btn-blue" id="svcContent" href="#" target="_blank" rel="noopener">Book content</a>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="bundle" id="bundles">
+      <div class="bl">
+        <div class="eyebrow">Bundle &amp; save</div>
+        <h3>Book more, pay less.</h3>
+        <p>Mix and match any different services: a beat licence, recording session, mix &amp; master, custom beat or short-form content.</p>
+      </div>
+      <div class="bt">
+        <div class="tier"><span class="n">2</span><span class="w">different<br>services</span><span class="off">20%<small>off</small></span></div>
+        <div class="tier hot"><span class="n">3</span><span class="w">different<br>services</span><span class="off">30%<small>off</small></span></div>
+      </div>
+      <a class="btn btn-blue" id="bundleCta" href="#" target="_blank" rel="noopener">Build a bundle</a>
+      <p class="bfine">Discount applies to the total of the services booked together. Message to book a bundle and the discount is added before you pay.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Book -->
+<style>
+.booksec{padding:20px 0 70px}
+.booksec .bhead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+.booksec .bhead p{color:var(--muted);margin-top:10px;max-width:520px}
+.bmeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.bmeta span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:6px 10px}
+.bframe{position:relative;border:1px solid var(--line);background:var(--bg2);height:760px}
+.bframe::before,.bframe::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--blue);z-index:2;pointer-events:none}
+.bframe::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.bframe::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.bframe iframe{position:relative;z-index:1;width:100%;height:100%;border:0;display:block;background:transparent}
+.bload{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--muted);font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.bfoot{margin-top:12px;color:var(--dim);font-family:var(--mono);font-size:11px}
+.bfoot a{color:var(--blue2)}
+@media(max-width:760px){.bframe{height:820px}}
+</style>
+<section class="booksec" id="book">
+  <div class="wrap">
+    <div class="bhead">
+      <div>
+        <div class="eyebrow">Book</div>
+        <h2>Book a session</h2>
+        <p>Pick a service, see the times that are free and book. Sessions, studio mix &amp; masters, custom beat sessions and content shoots can all be booked here.</p>
+        <div class="bmeta"><span>Mon–Sat · 12pm–1am</span><span>Sunday closed</span><span>2-hour minimum</span></div>
+      </div>
+      <a class="btn btn-blue" id="bookOpen" href="#" target="_blank" rel="noopener">Open booking page</a>
+    </div>
+    <div class="bframe">
+      <div class="bload" id="bLoad">Loading live availability…</div>
+      <iframe id="bookFrame" title="Live availability and booking" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+    <p class="bfoot">Booking not showing? <a id="bookOpen2" href="#" target="_blank" rel="noopener">Open the booking page in a new tab</a>.</p>
+  </div>
+</section>
+
+<!-- Connect -->
+<style>
+.connect{position:relative;margin:10px 0 90px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:radial-gradient(ellipse at 85% 50%,rgba(124,92,255,.22),transparent 60%),radial-gradient(ellipse at 10% 100%,rgba(255,90,31,.14),transparent 55%),var(--bg2)}
+.connect img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;opacity:.45;filter:grayscale(1) contrast(1.15)}
+.connect::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,7,10,.95) 0%,rgba(7,7,10,.6) 55%,rgba(7,7,10,.3) 100%),repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px)}
+.connect .wrap{position:relative;z-index:1;padding-top:72px;padding-bottom:72px;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.connect p{color:var(--muted);margin-top:10px;max-width:460px}
+.connect .handle{font-family:var(--mono);color:var(--blue2);letter-spacing:.06em}
+</style>
+<section class="connect" id="connect" aria-label="Connect on Instagram and TikTok">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Connect</div>
+      <h2>Stay connected</h2>
+      <p>Behind-the-scenes sessions, new beats first and what's cooking in the studio. Follow along and say what's up on Instagram and TikTok.</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <a class="btn btn-blue" id="igCta" href="#" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn btn-dark" id="ttCta" href="#" target="_blank" rel="noopener">TikTok</a>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<style>
+.contact{padding:20px 0 90px}
+.contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.contact .lead{margin-top:10px}
+.cform{display:grid;grid-template-columns:1fr 1fr;gap:12px;border:1px solid var(--line);background:var(--bg2);padding:24px}
+.cform label{display:grid;gap:6px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.cform .full{grid-column:1/-1}
+.cform input,.cform select,.cform textarea{font:inherit;font-family:"Space Grotesk",system-ui,sans-serif;font-size:16px;text-transform:none;letter-spacing:0;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:0;padding:12px 14px;outline:0;width:100%}
+.cform textarea{min-height:130px;resize:vertical}
+.cform input:focus,.cform select:focus,.cform textarea:focus{border-color:var(--blue)}
+.cform .btn{justify-self:start}
+.cnote{grid-column:1/-1;color:var(--dim);font-family:var(--mono);font-size:11px}
+.cerr{grid-column:1/-1;color:var(--blue2);font-family:var(--mono);font-size:12px;min-height:1em}
+@media(max-width:860px){.contact .wrap{grid-template-columns:1fr;gap:22px}.cform{grid-template-columns:1fr}}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Contact</div>
+      <h2>Work with us</h2>
+      <p class="lead">Got a project, a collab or a question? Send an enquiry and you'll get a reply by email.</p>
+    </div>
+    <form class="cform" id="cform" novalidate>
+      <label>Name<input id="cName" type="text" autocomplete="name" required></label>
+      <label>Email<input id="cEmail" type="email" autocomplete="email" required></label>
+      <label class="full">What's it about?
+        <select id="cTopic">
+          <option>Beats / licensing</option><option>Recording session</option><option>Mix &amp; master</option>
+          <option>Custom beat</option><option>Short-form content</option><option>Bundle</option><option>Something else</option>
+        </select>
+      </label>
+      <label class="full">Message<textarea id="cMsg" required placeholder="Tell us about your project, dates and budget"></textarea></label>
+      <div class="cerr" id="cErr" role="alert"></div>
+      <button class="btn btn-blue" type="submit">Send enquiry</button>
+      <p class="cnote">Opens your email app with the enquiry ready to send.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FAQ -->
+<style>
+.faq{padding:0 0 80px}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";color:var(--muted);font-size:20px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--muted);margin-top:10px;max-width:720px}
+.faq .list{margin-top:22px;border-top:1px solid var(--line)}
+</style>
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="eyebrow">Help</div>
+    <h2>FAQ</h2>
+    <div class="list">
+      <details><summary>How do I get my files?</summary><p>Checkout is handled by BeatStars. As soon as you pay, your files and licence agreement are emailed to you and available in your BeatStars account.</p></details>
+      <details><summary>Which licence should I pick?</summary><p>MP3 is fine for demos and smaller releases. WAV gives you full quality for proper releases. Stems give your engineer every part of the beat to mix with. Want the beat taken off the store? Make an offer for exclusive rights.</p></details>
+      <details><summary>Can I upgrade my licence later?</summary><p>Yes. Send a message with your order details to upgrade, and you'll only pay the difference.</p></details>
+      <details><summary>Are the previews tagged?</summary><p>Yes, previews carry a producer tag. Every purchased file is untagged.</p></details>
+      <details><summary>How fast is a mix &amp; master?</summary><p>Within 3 days of payment, sent straight to your email.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<style>
+footer{border-top:1px solid var(--line);padding:36px 0 120px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.social{display:flex;gap:10px}
+.social a{height:38px;padding:0 14px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:0;color:var(--text);font-weight:500}
+.social a:hover{background:var(--card)}
+</style>
+<footer>
+  <div class="wrap">
+    <div>© <span id="yr"></span> Kee Musa Creative · Manchester</div>
+    <div class="social">
+      <a id="lnkIg" href="#" target="_blank" rel="noopener">Instagram</a>
+      <a id="lnkTt" href="#" target="_blank" rel="noopener">TikTok</a>
+      <a id="lnkYt" href="#" target="_blank" rel="noopener">YouTube</a>
+      <a id="lnkBs" href="#" target="_blank" rel="noopener">BeatStars</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Player + licence sheet -->
+<style>
+.player{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:rgba(24,24,27,.96);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:0;box-shadow:0 20px 50px rgba(0,0,0,.5);display:none}
+.player.show{display:block}
+.player .in{display:flex;align-items:center;gap:16px;padding:10px 12px}
+.player iframe{width:178px;height:100px;border:0;border-radius:0;flex:none;background:#000}
+.player .meta{flex:1;min-width:0}
+.player .x{width:40px;height:40px;border-radius:0;border:0;background:var(--card2);color:var(--muted);font-size:20px}
+@media(max-width:600px){.player iframe{width:120px;height:68px}.player .meta .sub{display:none}}
+.sheet-bg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:16px}
+.sheet-bg.show{display:flex}
+.sheet{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:0;padding:22px}
+.sheet .top{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.sheet .top .art{width:64px;height:64px;flex:none}
+.sheet .top .art::after{display:none}
+.sheet h3{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.sheet .close{margin-left:auto;align-self:flex-start;width:36px;height:36px;border-radius:0;border:0;background:var(--card2);color:var(--muted);font-size:20px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:0;margin-bottom:8px;background:var(--bg2)}
+.opt b{display:block;font-size:15px}
+.opt small{color:var(--muted);font-size:12px}
+.opt .p{font-weight:800;font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sheet .go{width:100%;height:48px;margin-top:8px}
+.sheet .fine{color:var(--dim);font-size:12px;margin-top:12px;text-align:center}
+</style>
+<div class="player" id="player">
+  <div class="in">
+    <iframe id="frame" allow="autoplay; encrypted-media" title="Beat preview"></iframe>
+    <div class="meta"><div class="title" id="pName"></div><div class="sub" id="pStyle"></div></div>
+    <button class="btn btn-blue" id="pBuy">Buy</button>
+    <button class="x" id="pClose" aria-label="Close player">×</button>
+  </div>
+</div>
+<div class="sheet-bg" id="sheetBg" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+  <div class="sheet">
+    <div class="top">
+      <div class="art" id="sArt"></div>
+      <div><h3 id="sTitle"></h3><div class="sub">Kee Musa Creative</div></div>
+      <button class="close" id="sClose" aria-label="Close">×</button>
+    </div>
+    <div id="sOpts"></div>
+    <a class="btn btn-blue go" id="sGo" href="#" target="_blank" rel="noopener">Choose licence &amp; checkout</a>
+    <div class="fine">Secure checkout on BeatStars · Files delivered instantly</div>
+  </div>
+</div>
+
+<script>
+{
+/* =================================================================
+   SETTINGS: change links and prices here. Nothing else needs editing.
+   ================================================================= */
+const S = {
+  instagram:"https://instagram.com/keemusaa",
+  instagramDM:"https://ig.me/m/keemusaa",
+  tiktok:"https://tiktok.com/@07hakkz",
+  youtube:"https://youtube.com/@hakkzmusic1",
+  beatstars:"https://www.beatstars.com/hakkz",
+  // Square Appointments link for sessions and mix & masters (paste when ready)
+  booking:"https://squareup.com/appointments/book/LYYYAREVNZG77",
+  // Enquiries from the contact form go here
+  email:"hakkzsohigh@gmail.com",
+  cur:"£"
+};
+
+/* Licence tiers (matches BeatStars) */
+const LIC = [
+  {name:"MP3 Licence", files:"MP3", price:50,
+   perks:["Distribute up to 500 copies","For-profit live performances","Radio: 1 station"]},
+  {name:"WAV Licence", files:"WAV + MP3", price:75, pop:true,
+   perks:["Distribute up to 1,000 copies","Unlimited for-profit live performances","Radio: 2 stations"]},
+  {name:"Track Stems", files:"WAV + MP3 + stems · Unlimited", price:250,
+   perks:["Unlimited distribution","Unlimited online streams","For-profit live performances","Radio: 3 stations"]},
+  {name:"Exclusive", files:"Full rights", price:null,
+   perks:["Unlimited distribution","Unlimited streams","Stems included","Beat removed from the store","Make an offer"]}
+];
+
+/* Beats: [YouTube ID or "", title, BeatStars track ID or "", starting price]
+   Beat name = the part in "quotes". Newest at the top. */
+const B = [
+  ["MYlbSVsCmMY",'Afrobeat x R&B Funky Type Beat "Whatever You Like"',"TK24546260",50],
+  ["L2OOPYy_F20",'Underground x Guitar Jerk Type Beat "Mayfair"',"TK24546251",50],
+  ["Xq6dbSmHrZk",'Underground x Melodic Hoodtrap Type Beat "Want Me"',"TK24546234",50],
+  ["DhoQfvPY0hY",'Chill Trap Type Beat "ONLINE"',"TK24546224",50],
+  ["3nX4vus59NU",'Kyle Richh x Tata x Jenn Carter Jersey Club Type Beat "May"',"TK24546170",50],
+  ["x2f9MzHTINY",'Lucki x Sample Trap Type Beat "IVORY"',"TK24546160",50],
+  ["mSiPvfI_3yc",'Fimiguerrero x Underground Type Beat "HYDRA"',"TK24546150",50],
+  ["fhzVEfJjVDY",'Nemzzz x Kidwild Type Beat "DEAD END"',"TK24546135",50],
+  ["sCzQIbCGDIE",'Kyle Richh x Jenn Carter Sample Type Beat "Consciousness"',"TK24546117",50],
+  ["_-0ZqrzKf7E",'Kyle Richh x Tata x Jenn Carter Type Beat "ARCHON"',"TK24546106",50],
+  ["z2iVYccQZuQ",'JayO x R&B x Jersey Club Type Beat "Afterparty"',"TK24546094",50],
+  ["6ryqdqpxqsg",'Jayo x Skeete Type Beat "Valentine"',"TK24495993",50],
+  ["GGYACVTEbf8",'Bossman Dlow x Trap Type Beat "To The Lord"',"TK22567038",50],
+  ["SQ3kpmf_CZs",'Afrobeat x Latin Type Beat "Lost & Found"',"TK22566561",50],
+  ["",'Jersey Club Type Beat "SHIFTIN"',"TK24574931",50],
+  ["",'Type Beat "FERRANTE"',"TK24574775",50],
+  ["",'Type Beat "DIRTY"',"TK24574551",50],
+  ["EgzyNFlsvXI",'Kairo Keyz x Nemzzz x Hoodtrap Type Beat "MOBOS"',"",50],
+  ["Tal2JqIVrSA",'Migos x Dark Trap Type Beat "Tragic"',"TK22566292",50],
+  ["haxPgcV-jD0",'Kairo Keyz Type Beat "Jungle"',"TK22566034",50],
+  ["",'Type Beat "RANSOM"',"TK22565971",50],
+  ["",'Type Beat "STACK"',"TK22565953",50],
+  ["5Un7h7TOJ1w",'Gunna Type Beat "Ticket"',"TK22565827",50],
+  ["8csmDqfm8eU",'Marnz Malone x Meek Mill Type Beat "All In"',"TK22565774",50],
+  ["tqKPgM_VtJc",'Bossman Dlow Type Beat "Blizzard"',"TK22565745",50],
+  ["gswDAxe0Wf0",'Hoodtrap Type Beat "Crisis"',"TK22565711",50],
+  ["fJNrpXQW7aM",'Underground x Chief Keef Type Beat "SWITCH"',"TK22565648",50],
+  ["RMzzZ7EnvBA",'Cash Cobain x R2R Moe Sexy Drill Type Beat "Where Is She?"',"TK24546280",50],
+  ["3Q59-BcDNlo",'Skilibeng x Valiant Type Beat "Yard"',"TK24546288",50],
+  ["ZejQGpkD6Bc",'EssdeeKid x Underground Type Beat "Sci-Fi"',"TK22565484",50],
+  ["NXX4kxPxOvo",'Gunna Type Beat "Hard Times"',"TK20300402",50],
+  ["_OHxWJpxOjQ",'Digga D x UK Drill Type Beat "Clutching"',"TK19460288",50],
+  ["HK1Z-gyx140",'Digga D x UK Drill Type Beat "Spazzin"',"TK19435566",50],
+  ["_b2G5oaBmD8",'Cash Cobain x Jersey Club Type Beat "Function"',"TK18589433",50],
+  ["1mJWT0P-aow",'Cash Cobain x Jersey Club Type Beat "Never"',"TK18579032",50],
+  ["PWldhOhX4Ys",'Cash Cobain Type Beat "Need That"',"TK18560414",50],
+  ["ukYJFjuUHaQ",'Cash Cobain x Kyle Richh Type Beat "Move"',"TK18487870",50],
+  ["pOKfgaoNED0",'Cash Cobain Type Beat "2099"',"TK18457919",50],
+  ["KuKtGCrGcqE",'Cash Cobain Type Beat "Finer Things"',"TK18448141",50],
+  ["XjDisZzQ_b0",'Cash Cobain Type Beat "Hold U"',"TK18422061",50],
+  ["IC3zKhffj_E",'Cash Cobain Type Beat "Body"',"TK18411013",50],
+  ["W3D_HTzcRjg",'Cash Cobain Type Beat "Outside"',"TK18372040",50],
+  ["Wd-kIjtcYAc",'Veeze Type Beat "Surrender"',"",50],
+  ["BuamtqV99a8",'Veeze Type Beat "Smoove"',"",50],
+  ["EIRd5Q6juiI",'Veeze Type Beat "Hustle"',"",50],
+  ["g7lhZKmytGw",'Veeze Type Beat "Cruisin"',"TK14306925",50],
+  ["7P-Y3jgaGa4",'Veeze Type Beat "Home"',"TK14400205",50],
+  ["Kqt6RirOsAE",'Veeze Type Beat "Keep It Kool"',"TK14400254",50],
+  ["1jTmliurnVo",'Lil Uzi Vert x Jersey Drill x Shawny Bin Laden Type Beat "Too High"',"",50],
+  ["sFHosvfO2ps",'Shawny Bin Laden x Kyle Richh Type Beat "Glide"',"",50],
+  ["ECRKk30hwAY",'Jersey Club x Cash Cobain Type Beat "Die Young"',"TK14306840",50],
+  ["wbL30AVCaSU",'Shawny Bin Laden x Sample Drill x Nemzzz Type Beat "Airplane Mode"',"TK14307368",50],
+  ["oUkFkhqeKP0",'Shawny Bin Laden x Jersey Club Type Beat "Gospel"',"TK14307552",50],
+  ["4dp_rKxFqtU",'Shawny Bin Laden x Skaiwater x Jersey Club Type Beat "Mine"',"",50],
+  ["X_nAkjfU0Nk",'Shawny Bin Laden x Sample Drill x Jersey Club Type Beat "Luv Songz"',"",50]
+];
+
+const FILTERS = ["All","Jersey Club","UK Drill","Trap","Underground","Hoodtrap","Afrobeat","R&B","Sample"];
+const PAGE = 15;
+
+/* ================================================================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => S.cur + (Number.isInteger(n) ? n : n.toFixed(2));
+const beats = B.map(([yt, t, bs, from], i) => {
+  const m = t.match(/"([^"]+)"/); const name = m ? m[1] : t;
+  const style = t.replace(/"[^"]+"/, "").replace(/\s+/g, " ").trim();
+  const tags = FILTERS.slice(1).filter(f => style.toLowerCase().includes(f.toLowerCase())).slice(0, 2);
+  return {i, yt, name, style, tags, from, url: bs ? "https://www.beatstars.com/" + bs : S.beatstars,
+          hay: (name + " " + style).toLowerCase(),
+          img: yt ? `https://i.ytimg.com/vi/${yt}/mqdefault.jpg` : ""};
+});
+let filter = "All", playing = null, showAll = false;
+
+function render(){
+  const q = $("#q").value.trim().toLowerCase();
+  let out = beats.filter(b => (!q || b.hay.includes(q)) && (filter === "All" || b.hay.includes(filter.toLowerCase())));
+  out.sort((a, b) => (b.name.toLowerCase() === q) - (a.name.toLowerCase() === q) || a.i - b.i);
+  const limited = !showAll && !q && filter === "All";
+  const shown = limited ? out.slice(0, PAGE) : out;
+  $("#moreBtn").style.display = limited && out.length > PAGE ? "" : "none";
+  $("#list").innerHTML = shown.length ? shown.map((b, n) => `
+    <div class="row ${playing === b.i ? "playing" : ""}">
+      <div class="num">${n + 1}</div>
+      <button class="art ${b.img ? "" : "noart"}" data-play="${b.i}" aria-label="Play ${esc(b.name)}" ${b.img ? `style="background-image:url(${b.img})"` : ""}></button>
+      <div><div class="title">${esc(b.name)}</div><div class="sub">${esc(b.style)}</div></div>
+      <div class="tags">${b.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+      <div class="price"><button class="btn btn-blue" data-buy="${b.i}">${money(b.from)}</button></div>
+    </div>`).join("")
+    : `<div class="empty">No beats match "${esc(q)}". <a href="${S.instagramDM}" target="_blank" rel="noopener" style="color:var(--blue2)">Send a message</a> and we'll find it for you.</div>`;
+}
+
+function play(i){
+  const b = beats[i];
+  if (!b.yt){ window.open(b.url, "_blank", "noopener"); return; }
+  if (playing === i){ stop(); return; }
+  playing = i;
+  $("#frame").src = `https://www.youtube-nocookie.com/embed/${b.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+  $("#pName").textContent = b.name; $("#pStyle").textContent = b.style;
+  $("#pBuy").dataset.buy = i; $("#pBuy").textContent = "Buy · " + money(b.from);
+  $("#player").classList.add("show"); render();
+}
+function stop(){ playing = null; $("#frame").src = "about:blank"; $("#player").classList.remove("show"); render(); }
+
+function buy(i){
+  const b = beats[i];
+  $("#sTitle").textContent = b.name;
+  $("#sArt").className = "art" + (b.img ? "" : " noart");
+  $("#sArt").style.backgroundImage = b.img ? `url(${b.img})` : "";
+  const base = b.from;
+  $("#sOpts").innerHTML = LIC.map(l => {
+    const p = l.price === null ? "Offer" : money(l.name.startsWith("MP3") ? base : Math.max(l.price, base));
+    return `<div class="opt"><div><b>${l.name}</b><small>${l.files} · ${l.perks[0]}</small></div><div class="p">${p}</div></div>`;
+  }).join("");
+  $("#sGo").href = b.url;
+  $("#sheetBg").classList.add("show");
+}
+const closeSheet = () => $("#sheetBg").classList.remove("show");
+
+document.addEventListener("click", e => {
+  const p = e.target.closest("[data-play]"); if (p) return play(+p.dataset.play);
+  const k = e.target.closest("[data-buy]"); if (k) return buy(+k.dataset.buy);
+  const c = e.target.closest(".chip");
+  if (c){ filter = c.dataset.f; document.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c)); render(); }
+});
+$("#moreBtn").onclick = () => { showAll = true; render(); };
+$("#pClose").onclick = stop;
+$("#sClose").onclick = closeSheet;
+$("#sheetBg").onclick = e => { if (e.target.id === "sheetBg") closeSheet(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+$("#q").addEventListener("input", () => { $("#beatsDrop").open = true; render(); if ($("#q").value.length === 1) document.getElementById("beats").scrollIntoView(); });
+
+$("#chips").innerHTML = FILTERS.map(f => `<button class="chip ${f === "All" ? "on" : ""}" data-f="${esc(f)}">${esc(f)}</button>`).join("");
+$("#lgrid").innerHTML = LIC.map(l => `
+  <div class="lcard ${l.pop ? "pop" : ""}">
+    ${l.pop ? '<span class="badge">Most popular</span>' : ""}
+    <h3>${l.name}</h3><div class="files">${l.files}</div>
+    <div class="amt">${l.price === null ? "Offer" : money(l.price)}${l.price === null ? "" : " <small>/ beat</small>"}</div>
+    <ul>${l.perks.map(x => `<li>${x}</li>`).join("")}</ul>
+  </div>`).join("");
+// Background montage: phone cut on narrow screens, widescreen cut otherwise
+{
+  const v = $("#heroVid"), btn = $("#heroPause");
+  const mobile = window.matchMedia("(max-width:760px)").matches;
+  const still = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  v.poster = mobile ? "hero-poster-mobile.jpg" : "hero-poster.jpg";
+  if (mobile) $("#top").style.backgroundImage = "url(hero-poster-mobile.jpg)";
+  if (still){ btn.style.display = "none"; }
+  else {
+    v.src = mobile ? "hero-mobile.mp4" : "hero-desktop.mp4";
+    v.play().catch(() => {});
+    btn.onclick = () => {
+      if (v.paused){ v.play(); btn.textContent = "❚❚ Pause"; }
+      else { v.pause(); btn.textContent = "▶ Play"; }
+    };
+  }
+}
+
+// Booking: everything bookable jumps to the on-page Square booking section
+const book = S.booking ? "#book" : S.instagramDM;
+$("#bookNow").href = book;
+["#svcMix","#svcSession","#svcCustom","#svcContent"].forEach(id => { const a=$(id); a.href = book; if (S.booking){ a.removeAttribute("target"); a.removeAttribute("rel"); } });
+$("#bundleCta").href = S.instagramDM;
+document.querySelectorAll('.slide .ctas a[href="#services"]').forEach(a => { if (S.booking) a.href = "#book"; });
+if (S.booking){
+  $("#bookOpen").href = S.booking; $("#bookOpen2").href = S.booking;
+  const fr = $("#bookFrame");
+  const loadFrame = () => { if (!fr.src) { fr.src = S.booking; fr.addEventListener("load", () => $("#bLoad").remove(), {once:true}); } };
+  if ("IntersectionObserver" in window){ const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { loadFrame(); io.disconnect(); } }, {rootMargin:"600px"}); io.observe(fr); } else loadFrame();
+} else { $("#book").hidden = true; }
+$("#lnkIg").href = S.instagram; $("#igCta").href = S.instagram; $("#ttCta").href = S.tiktok; $("#lnkTt").href = S.tiktok; $("#lnkYt").href = S.youtube; $("#lnkBs").href = S.beatstars;
+$("#yr").textContent = new Date().getFullYear();
+
+
+// Hero text slideshow (video keeps playing behind it)
+{
+  const root = $("#slider"), slides = [...root.querySelectorAll(".slide")], dots = [...root.querySelectorAll(".dot")];
+  const still = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const DUR = 7000; let cur = 0, timer = null, hold = false;
+  function show(n){
+    cur = (n + slides.length) % slides.length;
+    slides.forEach((s, i) => {
+      const on = i === cur; s.classList.toggle("on", on); s.setAttribute("aria-hidden", on ? "false" : "true");
+      s.querySelectorAll("a,input,button").forEach(el => el.tabIndex = on ? 0 : -1);
+    });
+    dots.forEach((d, i) => { d.classList.toggle("on", i === cur); d.classList.toggle("done", i < cur); d.setAttribute("aria-selected", i === cur);
+      const bar = d.querySelector("i"); bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = ""; });
+    schedule();
+  }
+  function schedule(){ clearTimeout(timer); if (!still && !hold) timer = setTimeout(() => show(cur + 1), DUR); }
+  function pause(p){ hold = p; root.classList.toggle("paused", p); if (p) clearTimeout(timer); else schedule(); }
+  root.style.setProperty("--dur", DUR + "ms");
+  dots.forEach(d => d.addEventListener("click", () => show(+d.dataset.go)));
+  root.addEventListener("mouseenter", () => pause(true)); root.addEventListener("mouseleave", () => { if (document.activeElement !== $("#q")) pause(false); });
+  $("#q").addEventListener("focus", () => pause(true)); $("#q").addEventListener("blur", () => { if (!$("#q").value) pause(false); });
+  $("#heroIg").href = S.instagram;
+  if (new URLSearchParams(location.search).get("q")) pause(true);
+  show(0);
+}
+
+
+// Contact form: opens the visitor's email app with the enquiry filled in
+$("#cform").addEventListener("submit", e => {
+  e.preventDefault();
+  const n = $("#cName").value.trim(), em = $("#cEmail").value.trim(), t = $("#cTopic").value, m = $("#cMsg").value.trim();
+  if (!n || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em) || !m){ $("#cErr").textContent = "Please add your name, a valid email and a message."; return; }
+  $("#cErr").textContent = "";
+  const subject = `Enquiry: ${t} (${n})`;
+  const body = `Name: ${n}\nEmail: ${em}\nAbout: ${t}\n\n${m}`;
+  location.href = `mailto:${S.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+});
+
+// A link like ...?q=valentine opens the site with that beat already searched
+const pre = new URLSearchParams(location.search).get("q");
+if (pre){ $("#q").value = pre; $("#beatsDrop").open = true; render(); setTimeout(() => document.getElementById("beats").scrollIntoView(), 50); }
+else render();
+}
+</script>
+</body>
+</html>
