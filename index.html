@@ -583,7 +583,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(10,10,11,.85);backdrop-f
     <div class="eyebrow">Help</div>
     <h2>FAQ</h2>
     <div class="list">
-      <details><summary>How do I get my files?</summary><p>Checkout is handled by BeatStars. As soon as you pay, your files and licence agreement are emailed to you and available in your BeatStars account.</p></details>
+      <details><summary>How do I get my files?</summary><p>Checkout is handled securely by Stripe. As soon as you pay for an MP3 lease, a download link is emailed to you. For WAV, stems or exclusive rights, send a message and we'll sort it with you directly.</p></details>
       <details><summary>Which licence should I pick?</summary><p>MP3 is fine for demos and smaller releases. WAV gives you full quality for proper releases. Stems give your engineer every part of the beat to mix with. Want the beat taken off the store? Make an offer for exclusive rights.</p></details>
       <details><summary>Can I upgrade my licence later?</summary><p>Yes. Send a message with your order details to upgrade, and you'll only pay the difference.</p></details>
       <details><summary>Are the previews tagged?</summary><p>Yes, previews carry a producer tag. Every purchased file is untagged.</p></details>
@@ -617,10 +617,10 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .player{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:rgba(24,24,27,.96);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:0;box-shadow:0 20px 50px rgba(0,0,0,.5);display:none}
 .player.show{display:block}
 .player .in{display:flex;align-items:center;gap:16px;padding:10px 12px}
-.player iframe{width:178px;height:100px;border:0;border-radius:0;flex:none;background:#000}
+.player audio{width:340px;max-width:45vw;height:40px;flex:none;color-scheme:dark}
 .player .meta{flex:1;min-width:0}
 .player .x{width:40px;height:40px;border-radius:0;border:0;background:var(--card2);color:var(--muted);font-size:20px}
-@media(max-width:600px){.player iframe{width:120px;height:68px}.player .meta .sub{display:none}}
+@media(max-width:600px){.player .in{flex-wrap:wrap}.player audio{order:3;width:100%;max-width:none}.player .meta .sub{display:none}}
 .sheet-bg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:16px}
 .sheet-bg.show{display:flex}
 .sheet{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:0;padding:22px}
@@ -634,11 +634,12 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .opt small{color:var(--muted);font-size:12px}
 .opt .p{font-weight:800;font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .sheet .go{width:100%;height:48px;margin-top:8px}
+.paidnote{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:80;background:#111;border:1px solid var(--line);padding:14px 16px;display:flex;gap:14px;align-items:center;max-width:92vw;font-size:14px}
 .sheet .fine{color:var(--dim);font-size:12px;margin-top:12px;text-align:center}
 </style>
 <div class="player" id="player">
   <div class="in">
-    <iframe id="frame" allow="autoplay; encrypted-media" title="Beat preview"></iframe>
+    <audio id="audio" controls controlslist="nodownload noplaybackrate" preload="none" oncontextmenu="return false"></audio>
     <div class="meta"><div class="title" id="pName"></div><div class="sub" id="pStyle"></div></div>
     <button class="btn btn-blue" id="pBuy">Buy</button>
     <button class="x" id="pClose" aria-label="Close player">×</button>
@@ -652,8 +653,8 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       <button class="close" id="sClose" aria-label="Close">×</button>
     </div>
     <div id="sOpts"></div>
-    <a class="btn btn-blue go" id="sGo" href="#" target="_blank" rel="noopener">Choose licence &amp; checkout</a>
-    <div class="fine">Secure checkout on BeatStars · Files delivered instantly</div>
+    <button class="btn btn-blue go" id="sGo">Buy MP3 lease</button>
+    <div class="fine" id="sFine">Secure checkout by Stripe · Download link emailed straight after payment</div>
   </div>
 </div>
 
@@ -668,14 +669,16 @@ const S = {
   tiktok:"https://tiktok.com/@07hakkz",
   youtube:"https://youtube.com/@hakkzmusic1",
   beatstars:"https://www.beatstars.com/hakkz",
+  // Checkout server (Cloudflare Worker) for previews and payments
+  checkout:"https://keemusa-checkout.hakkzsohigh.workers.dev",
   // Square Appointments link for sessions and mix & masters (paste when ready)
   booking:"https://squareup.com/appointments/book/LYYYAREVNZG77",
   // Enquiries from the contact form go here
-  email:"hakkzsohigh@gmail.com",
+  email:"studio@keemusacreative.com",
   cur:"£"
 };
 
-/* Licence tiers (matches BeatStars) */
+/* Licence tiers. Only the MP3 lease is sold through checkout for now. */
 const LIC = [
   {name:"MP3 Licence", files:"MP3", price:50,
    perks:["Distribute up to 500 copies","For-profit live performances","Radio: 1 station"]},
@@ -687,85 +690,33 @@ const LIC = [
    perks:["Unlimited distribution","Unlimited streams","Stems included","Beat removed from the store","Make an offer"]}
 ];
 
-/* Beats: [YouTube ID or "", title, BeatStars track ID or "", starting price]
-   Beat name = the part in "quotes". Newest at the top. */
-const B = [
-  ["MYlbSVsCmMY",'Afrobeat x R&B Funky Type Beat "Whatever You Like"',"TK24546260",50],
-  ["L2OOPYy_F20",'Underground x Guitar Jerk Type Beat "Mayfair"',"TK24546251",50],
-  ["Xq6dbSmHrZk",'Underground x Melodic Hoodtrap Type Beat "Want Me"',"TK24546234",50],
-  ["DhoQfvPY0hY",'Chill Trap Type Beat "ONLINE"',"TK24546224",50],
-  ["3nX4vus59NU",'Kyle Richh x Tata x Jenn Carter Jersey Club Type Beat "May"',"TK24546170",50],
-  ["x2f9MzHTINY",'Lucki x Sample Trap Type Beat "IVORY"',"TK24546160",50],
-  ["mSiPvfI_3yc",'Fimiguerrero x Underground Type Beat "HYDRA"',"TK24546150",50],
-  ["fhzVEfJjVDY",'Nemzzz x Kidwild Type Beat "DEAD END"',"TK24546135",50],
-  ["sCzQIbCGDIE",'Kyle Richh x Jenn Carter Sample Type Beat "Consciousness"',"TK24546117",50],
-  ["_-0ZqrzKf7E",'Kyle Richh x Tata x Jenn Carter Type Beat "ARCHON"',"TK24546106",50],
-  ["z2iVYccQZuQ",'JayO x R&B x Jersey Club Type Beat "Afterparty"',"TK24546094",50],
-  ["GGYACVTEbf8",'Bossman Dlow x Trap Type Beat "To The Lord"',"TK22567038",50],
-  ["SQ3kpmf_CZs",'Afrobeat x Latin Type Beat "Lost & Found"',"TK22566561",50],
-  ["",'Jersey Club Type Beat "SHIFTIN"',"TK24574931",50],
-  ["",'Type Beat "FERRANTE"',"TK24574775",50],
-  ["",'Type Beat "DIRTY"',"TK24574551",50],
-  ["EgzyNFlsvXI",'Kairo Keyz x Nemzzz x Hoodtrap Type Beat "MOBOS"',"",50],
-  ["Tal2JqIVrSA",'Migos x Dark Trap Type Beat "Tragic"',"TK22566292",50],
-  ["haxPgcV-jD0",'Kairo Keyz Type Beat "Jungle"',"TK22566034",50],
-  ["",'Type Beat "RANSOM"',"TK22565971",50],
-  ["",'Type Beat "STACK"',"TK22565953",50],
-  ["5Un7h7TOJ1w",'Gunna Type Beat "Ticket"',"TK22565827",50],
-  ["8csmDqfm8eU",'Marnz Malone x Meek Mill Type Beat "All In"',"TK22565774",50],
-  ["tqKPgM_VtJc",'Bossman Dlow Type Beat "Blizzard"',"TK22565745",50],
-  ["gswDAxe0Wf0",'Hoodtrap Type Beat "Crisis"',"TK22565711",50],
-  ["fJNrpXQW7aM",'Underground x Chief Keef Type Beat "SWITCH"',"TK22565648",50],
-  ["RMzzZ7EnvBA",'Cash Cobain x R2R Moe Sexy Drill Type Beat "Where Is She?"',"TK24546280",50],
-  ["3Q59-BcDNlo",'Skilibeng x Valiant Type Beat "Yard"',"TK24546288",50],
-  ["ZejQGpkD6Bc",'EssdeeKid x Underground Type Beat "Sci-Fi"',"TK22565484",50],
-  ["NXX4kxPxOvo",'Gunna Type Beat "Hard Times"',"TK20300402",50],
-  ["_OHxWJpxOjQ",'Digga D x UK Drill Type Beat "Clutching"',"TK19460288",50],
-  ["HK1Z-gyx140",'Digga D x UK Drill Type Beat "Spazzin"',"TK19435566",50],
-  ["_b2G5oaBmD8",'Cash Cobain x Jersey Club Type Beat "Function"',"TK18589433",50],
-  ["1mJWT0P-aow",'Cash Cobain x Jersey Club Type Beat "Never"',"TK18579032",50],
-  ["PWldhOhX4Ys",'Cash Cobain Type Beat "Need That"',"TK18560414",50],
-  ["ukYJFjuUHaQ",'Cash Cobain x Kyle Richh Type Beat "Move"',"TK18487870",50],
-  ["pOKfgaoNED0",'Cash Cobain Type Beat "2099"',"TK18457919",50],
-  ["KuKtGCrGcqE",'Cash Cobain Type Beat "Finer Things"',"TK18448141",50],
-  ["XjDisZzQ_b0",'Cash Cobain Type Beat "Hold U"',"TK18422061",50],
-  ["IC3zKhffj_E",'Cash Cobain Type Beat "Body"',"TK18411013",50],
-  ["W3D_HTzcRjg",'Cash Cobain Type Beat "Outside"',"TK18372040",50],
-  ["Wd-kIjtcYAc",'Veeze Type Beat "Surrender"',"",50],
-  ["BuamtqV99a8",'Veeze Type Beat "Smoove"',"",50],
-  ["EIRd5Q6juiI",'Veeze Type Beat "Hustle"',"",50],
-  ["g7lhZKmytGw",'Veeze Type Beat "Cruisin"',"TK14306925",50],
-  ["7P-Y3jgaGa4",'Veeze Type Beat "Home"',"TK14400205",50],
-  ["Kqt6RirOsAE",'Veeze Type Beat "Keep It Kool"',"TK14400254",50],
-  ["1jTmliurnVo",'Lil Uzi Vert x Jersey Drill x Shawny Bin Laden Type Beat "Too High"',"",50],
-  ["sFHosvfO2ps",'Shawny Bin Laden x Kyle Richh Type Beat "Glide"',"",50],
-  ["ECRKk30hwAY",'Jersey Club x Cash Cobain Type Beat "Die Young"',"TK14306840",50],
-  ["wbL30AVCaSU",'Shawny Bin Laden x Sample Drill x Nemzzz Type Beat "Airplane Mode"',"TK14307368",50],
-  ["oUkFkhqeKP0",'Shawny Bin Laden x Jersey Club Type Beat "Gospel"',"TK14307552",50],
-  ["4dp_rKxFqtU",'Shawny Bin Laden x Skaiwater x Jersey Club Type Beat "Mine"',"",50],
-  ["X_nAkjfU0Nk",'Shawny Bin Laden x Sample Drill x Jersey Club Type Beat "Luv Songz"',"",50]
-];
-
-const FILTERS = ["All","Jersey Club","UK Drill","Trap","Underground","Hoodtrap","Afrobeat","R&B","Sample"];
+/* Beats load from beats.json (title, collaborators, genres, optional YouTube ID). */
+const GENRE_ORDER = ["Drill","Jersey Drill","Jersey","Sexy Drill","UK Rap","Trap","Detroit","Hood Trap","Underground","Hip Hop","Rap","R&B","Afrobeats","Afroswing","Amapiano","Dancehall","Reggaeton","House","Experimental"];
+let FILTERS = ["All"];
 const PAGE = 15;
 
 /* ================================================================= */
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money = n => S.cur + (Number.isInteger(n) ? n : n.toFixed(2));
-const beats = B.map(([yt, t, bs, from], i) => {
-  const m = t.match(/"([^"]+)"/); const name = m ? m[1] : t;
-  const style = t.replace(/"[^"]+"/, "").replace(/\s+/g, " ").trim();
-  const tags = FILTERS.slice(1).filter(f => style.toLowerCase().includes(f.toLowerCase())).slice(0, 2);
-  const sub0 = style.replace(/\btype\s*beat\b/ig, "").replace(/\s+x\s+/ig, ", ").replace(/\s+/g, " ").replace(/^[\s,]+|[\s,]+$/g, "").trim(); const SUBFIX = {"Kyle Richh, Tata, Jenn Carter Jersey Club":"Kyle Richh, Tata, Jenn Carter, Jersey Club","Kyle Richh, Jenn Carter Sample":"Kyle Richh, Jenn Carter, Sample","Cash Cobain, R2R Moe Sexy Drill":"Cash Cobain, R2R Moe, Sexy Drill"}; const sub = SUBFIX[sub0] || sub0;  return {i, yt, name, style, sub, tags, from, url: bs ? "https://www.beatstars.com/" + bs : S.beatstars,
-          hay: (name + " " + style).toLowerCase(),
-          img: yt ? `https://i.ytimg.com/vi/${yt}/mqdefault.jpg` : ""};
-});
+let beats = [];
+function loadBeats(list){
+  beats = list.map((b, i) => {
+    const sub = [b.genres.join(", "), b.collabs.length ? "with " + b.collabs.join(", ") : ""].filter(Boolean).join(" · ");
+    return {i, slug: b.slug, yt: b.yt || "", name: b.title, sub, tags: b.genres.slice(0, 2), genres: b.genres, from: 50,
+            hay: (b.title + " " + b.collabs.join(" ") + " " + b.genres.join(" ")).toLowerCase(),
+            img: b.yt ? `https://i.ytimg.com/vi/${b.yt}/mqdefault.jpg` : ""};
+  });
+  const used = new Set(list.flatMap(b => b.genres));
+  FILTERS = ["All", ...GENRE_ORDER.filter(g => used.has(g))];
+  $("#chips").innerHTML = FILTERS.map(f => `<button class="chip ${f === filter ? "on" : ""}" data-f="${esc(f)}">${esc(f)}</button>`).join("");
+  render();
+}
 let filter = "All", playing = null, showAll = false;
 
 function render(){
   const q = $("#q").value.trim().toLowerCase();
-  let out = beats.filter(b => (!q || b.hay.includes(q)) && (filter === "All" || b.hay.includes(filter.toLowerCase())));
+  let out = beats.filter(b => (!q || b.hay.includes(q)) && (filter === "All" || b.genres.includes(filter)));
   out.sort((a, b) => (b.name.toLowerCase() === q) - (a.name.toLowerCase() === q) || a.i - b.i);
   const limited = !showAll && !q && filter === "All";
   const shown = limited ? out.slice(0, PAGE) : out;
@@ -783,29 +734,43 @@ function render(){
 
 function play(i){
   const b = beats[i];
-  if (!b.yt){ window.open(b.url, "_blank", "noopener"); return; }
   if (playing === i){ stop(); return; }
   playing = i;
-  $("#frame").src = `https://www.youtube-nocookie.com/embed/${b.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+  const au = $("#audio");
+  au.src = `${S.checkout}/preview/${b.slug}.mp3`; au.play().catch(() => {});
   $("#pName").textContent = b.name; $("#pStyle").textContent = b.sub;
   $("#pBuy").dataset.buy = i; $("#pBuy").textContent = "Buy · " + money(b.from);
   $("#player").classList.add("show"); render();
 }
-function stop(){ playing = null; $("#frame").src = "about:blank"; $("#player").classList.remove("show"); render(); }
-
+function stop(){ playing = null; const au = $("#audio"); au.pause(); au.removeAttribute("src"); au.load(); $("#player").classList.remove("show"); render(); }
+let buying = null;
 function buy(i){
-  const b = beats[i];
+  const b = beats[i]; buying = b;
   $("#sTitle").textContent = b.name;
   $("#sArt").className = "art" + (b.img ? "" : " noart");
   $("#sArt").style.backgroundImage = b.img ? `url(${b.img})` : "";
-  const base = b.from;
-  $("#sOpts").innerHTML = LIC.map(l => {
-    const p = l.price === null ? "Offer" : money(l.name.startsWith("MP3") ? base : Math.max(l.price, base));
-    return `<div class="opt"><div><b>${l.name}</b><small>${l.files} · ${l.perks[0]}</small></div><div class="p">${p}</div></div>`;
+  $("#sOpts").innerHTML = LIC.map((l, n) => {
+    const p = l.price === null ? "Offer" : money(n === 0 ? b.from : Math.max(l.price, b.from));
+    const how = n === 0 ? "Instant download" : `<a href="${S.instagramDM}" target="_blank" rel="noopener" style="color:var(--blue2)">Message to buy</a>`;
+    return `<div class="opt"><div><b>${l.name}</b><small>${l.files} · ${how}</small></div><div class="p">${p}</div></div>`;
   }).join("");
-  $("#sGo").href = b.url;
+  $("#sFine").textContent = "Secure checkout by Stripe · Download link emailed straight after payment";
+  $("#sGo").disabled = false; $("#sGo").textContent = "Buy MP3 lease · " + money(b.from);
   $("#sheetBg").classList.add("show");
 }
+$("#sGo").onclick = async () => {
+  if (!buying) return;
+  const btn = $("#sGo"); btn.disabled = true; btn.textContent = "Opening secure checkout…";
+  try {
+    const r = await fetch(`${S.checkout}/checkout`, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({slug: buying.slug, licence: "mp3"})});
+    const d = await r.json();
+    if (d.url) { location.href = d.url; return; }
+    throw new Error(d.error || "Checkout failed");
+  } catch (e) {
+    btn.disabled = false; btn.textContent = "Buy MP3 lease · " + money(buying.from);
+    $("#sFine").textContent = (e.message || "Checkout is unavailable right now") + " Please try again or send a message.";
+  }
+};
 const closeSheet = () => $("#sheetBg").classList.remove("show");
 
 document.addEventListener("click", e => {
@@ -821,7 +786,8 @@ $("#sheetBg").onclick = e => { if (e.target.id === "sheetBg") closeSheet(); };
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
 $("#q").addEventListener("input", () => { $("#beatsDrop").open = true; render(); if ($("#q").value.length === 1) document.getElementById("beats").scrollIntoView(); });
 
-$("#chips").innerHTML = FILTERS.map(f => `<button class="chip ${f === "All" ? "on" : ""}" data-f="${esc(f)}">${esc(f)}</button>`).join("");
+fetch("beats.json").then(r => r.json()).then(loadBeats).catch(() => { $("#list").innerHTML = `<div class="empty">Beats couldn't load. Refresh the page to try again.</div>`; });
+if (new URLSearchParams(location.search).get("paid")) { const n = document.createElement("div"); n.className = "paidnote"; n.innerHTML = `<span><b>Payment received, thank you.</b> Your download link is on its way by email (check junk too).</span><button class="btn" onclick="this.parentNode.remove()">Close</button>`; document.body.appendChild(n); history.replaceState(null, "", location.pathname); }
 $("#lgrid").innerHTML = LIC.map(l => `
   <div class="lcard ${l.pop ? "pop" : ""}">
     ${l.pop ? '<span class="badge">Most popular</span>' : ""}
