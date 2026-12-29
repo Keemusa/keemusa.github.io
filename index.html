@@ -199,7 +199,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(10,10,11,.85);backdrop-f
           <p>Rap, Afro, R&amp;B and house. Preview any beat, pick a licence, and get your files instantly.</p>
           <label class="search">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input id="q" type="search" placeholder="Search a beat name, e.g. Valentine" autocomplete="off" aria-label="Search beats">
+            <input id="q" type="search" placeholder="Search a beat name, e.g. Archon" autocomplete="off" aria-label="Search beats">
             <a class="btn btn-blue" href="#beats">Search</a>
           </label>
         </div>
@@ -701,7 +701,6 @@ const B = [
   ["sCzQIbCGDIE",'Kyle Richh x Jenn Carter Sample Type Beat "Consciousness"',"TK24546117",50],
   ["_-0ZqrzKf7E",'Kyle Richh x Tata x Jenn Carter Type Beat "ARCHON"',"TK24546106",50],
   ["z2iVYccQZuQ",'JayO x R&B x Jersey Club Type Beat "Afterparty"',"TK24546094",50],
-  ["6ryqdqpxqsg",'Jayo x Skeete Type Beat "Valentine"',"TK24495993",50],
   ["GGYACVTEbf8",'Bossman Dlow x Trap Type Beat "To The Lord"',"TK22567038",50],
   ["SQ3kpmf_CZs",'Afrobeat x Latin Type Beat "Lost & Found"',"TK22566561",50],
   ["",'Jersey Club Type Beat "SHIFTIN"',"TK24574931",50],
@@ -902,7 +901,7 @@ $("#cform").addEventListener("submit", e => {
   location.href = `mailto:${S.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 });
 
-// A link like ...?q=valentine opens the site with that beat already searched
+// A link like ...?q=archon opens the site with that beat already searched
 const pre = new URLSearchParams(location.search).get("q");
 if (pre){ $("#q").value = pre; $("#beatsDrop").open = true; render(); setTimeout(() => document.getElementById("beats").scrollIntoView(), 50); }
 else render();
