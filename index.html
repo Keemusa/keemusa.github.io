@@ -607,7 +607,6 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       <a id="lnkIg" href="#" target="_blank" rel="noopener">Instagram</a>
       <a id="lnkTt" href="#" target="_blank" rel="noopener">TikTok</a>
       <a id="lnkYt" href="#" target="_blank" rel="noopener">YouTube</a>
-      <a id="lnkBs" href="#" target="_blank" rel="noopener">BeatStars</a>
     </div>
   </div>
 </footer>
@@ -668,7 +667,6 @@ const S = {
   instagramDM:"https://ig.me/m/keemusaa",
   tiktok:"https://tiktok.com/@07hakkz",
   youtube:"https://youtube.com/@hakkzmusic1",
-  beatstars:"https://www.beatstars.com/hakkz",
   // Checkout server (Cloudflare Worker) for previews and payments
   checkout:"https://keemusa-checkout.hakkzsohigh.workers.dev",
   // Square Appointments link for sessions and mix & masters (paste when ready)
@@ -825,7 +823,7 @@ if (S.booking){
   const loadFrame = () => { if (!fr.src) { fr.src = S.booking; fr.addEventListener("load", () => $("#bLoad").remove(), {once:true}); } };
   if ("IntersectionObserver" in window){ const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { loadFrame(); io.disconnect(); } }, {rootMargin:"600px"}); io.observe(fr); } else loadFrame();
 } else { $("#book").hidden = true; }
-$("#lnkIg").href = S.instagram; $("#igCta").href = S.instagram; $("#ttCta").href = S.tiktok; $("#lnkTt").href = S.tiktok; $("#lnkYt").href = S.youtube; $("#lnkBs").href = S.beatstars;
+$("#lnkIg").href = S.instagram; $("#igCta").href = S.instagram; $("#ttCta").href = S.tiktok; $("#lnkTt").href = S.tiktok; $("#lnkYt").href = S.youtube;
 $("#yr").textContent = new Date().getFullYear();
 
 
